@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h3 class="mb-0">
+            <i class="bi {{ isEditing() ? 'bi-pencil-square' : 'bi-person-plus' }}"></i>
+            {{ isEditing() ? 'Editar Paciente' : 'Nuevo Paciente' }}
+          </h3>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="pacienteForm" (ngSubmit)="onSubmit()">
+            
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-person-badge"></i> Nombre Completo *
+              </label>
+              <input type="text" class="form-control" formControlName="nombre" placeholder="Ej: Juan Pérez">
+              <div class="text-danger small" *ngIf="f['nombre'].invalid && f['nombre'].touched">
+                <small *ngIf="f['nombre'].errors?.['required']">✗ Nombre es obligatorio</small>
+                <small *ngIf="f['nombre'].errors?.['minlength']">✗ Mínimo 3 caracteres</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-calendar"></i> Edad *
+              </label>
+              <input type="number" class="form-control" formControlName="edad" placeholder="Ej: 30">
+              <div class="text-danger small" *ngIf="f['edad'].invalid && f['edad'].touched">
+                <small>✗ Edad válida entre 0 y 120 años</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-card-text"></i> Identificación *
+              </label>
+              <input type="text" class="form-control" formControlName="identificacion" placeholder="Ej: 12345678">
+              <div class="text-danger small" *ngIf="f['identificacion'].invalid && f['identificacion'].touched">
+                <small>✗ Identificación (8-15 dígitos)</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-telephone"></i> Teléfono *
+              </label>
+              <input type="tel" class="form-control" formControlName="telefono" placeholder="Ej: 987654321">
+              <div class="text-danger small" *ngIf="f['telefono'].invalid && f['telefono'].touched">
+                <small>✗ Teléfono válido (7-15 dígitos)</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-envelope"></i> Correo Electrónico *
+              </label>
+              <input type="email" class="form-control" formControlName="correo" placeholder="Ej: juan@example.com">
+              <div class="text-danger small" *ngIf="f['correo'].invalid && f['correo'].touched">
+                <small>✗ Correo electrónico válido</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="bi bi-file-medical"></i> Diagnóstico *
+              </label>
+              <textarea class="form-control" rows="2" formControlName="diagnostico" placeholder="Ej: Gripe común"></textarea>
+              <div class="text-danger small" *ngIf="f['diagnostico'].invalid && f['diagnostico'].touched">
+                <small>✗ Diagnóstico es obligatorio (mínimo 5 caracteres)</small>
+              </div>
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorMessage()">
+              <i class="bi bi-exclamation-triangle"></i> {{ errorMessage() }}
+            </div>
+
+            <div class="d-flex justify-content-between gap-2 mt-4">
+              <a routerLink="/" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Cancelar
+              </a>
+              <button type="submit" class="btn btn-primary" [disabled]="pacienteForm.invalid">
+                <i class="bi {{ isEditing() ? 'bi-save' : 'bi-check-circle' }}"></i>
+                {{ isEditing() ? 'Actualizar Paciente' : 'Guardar Paciente' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
